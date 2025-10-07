@@ -1,1 +1,3 @@
 node_modules
+/localhelp-client/node_modules
+/localhelp-client/dist
