@@ -1,7 +1,25 @@
 services:
   api:
-    build: ./localhelp-server
+    build:
+      context: ./localhelp-server
     container_name: localhelp_api
     ports:
       - "3000:3000"
+    volumes:
+      - ./localhelp-server/data:/app/data
+    networks: [localhelp-net]
     restart: unless-stopped
+
+  client:
+    build:
+      context: ./localhelp-client
+    container_name: localhelp_client
+    ports:
+      - "5173:80"
+    depends_on: [api]
+    networks: [localhelp-net]
+    restart: unless-stopped
+
+networks:
+  localhelp-net:
+    driver: bridge
