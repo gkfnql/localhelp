@@ -1,15 +1,17 @@
-FROM node:22-alpine
+# 서버: Node 22 (Debian 기반) — better-sqlite3 빌드 안정적
+FROM node:22-bullseye
+
 WORKDIR /app
 
-# ✅ better-sqlite3 빌드에 필요한 도구/헤더
-RUN apk add --no-cache python3 make g++ sqlite-dev
-
-COPY package.json package-lock.json* ./
-RUN npm install --omit=dev
+# package.json이 없다면 먼저 생성되어 있어야 함. (아래 1-3에서 예시 제공)
+COPY package*.json ./
+RUN npm ci || npm install
 
 COPY . .
-ENV NODE_ENV=production
-ENV PORT=3000
+
+# 3000 포트 오픈
 EXPOSE 3000
-CMD ["node","index.js"]
+
+CMD ["node", "app.js"]
+
 

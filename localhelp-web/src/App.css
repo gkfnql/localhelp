@@ -1,0 +1,110 @@
+:root { --bg:#f5f7fb; --card:#fff; --b:#e5e7eb; --txt:#111827; --mut:#6b7280; }
+body { background:var(--bg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif; }
+.wrap { max-width: 760px; margin: 28px auto; padding: 0 16px; }
+.title { font-size: 32px; font-weight: 800; letter-spacing:.2px; margin: 8px 0 18px; }
+
+.grid2 { display:grid; grid-template-columns: 1fr auto; gap:10px; margin-bottom:10px; }
+.grid2 .span2 { grid-column: 1 / -1; }
+.input { border:1px solid var(--b); border-radius:10px; padding:10px 12px; font-size:16px; background:#fff; }
+
+.btn { border:1px solid var(--b); background:#fff; border-radius:10px; padding:8px 12px; cursor:pointer; }
+.btn.add { background:#22c55e; color:#fff; border-color:#16a34a; }
+.btn.add:hover { background:#16a34a; }
+.btn.danger { background:#ef4444; color:#fff; border:none; }
+.btn.danger:hover { background:#dc2626; }
+
+.select { border:1px solid var(--b); border-radius:10px; padding:6px 10px; background:#fff; }
+
+.toolbar { display:flex; align-items:center; justify-content:space-between; margin:14px 0 10px; }
+.badges { display:flex; gap:8px; flex-wrap:wrap; }
+.pill { border:1px solid var(--b); border-radius:999px; padding:6px 10px; background:#fff; cursor:pointer; }
+.pill.on { background:#10b981; border-color:#0ea5e9; color:#fff; }
+
+.list { margin-top: 10px; display:flex; flex-direction:column; gap:12px; }
+.card { display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 14px; border:1px solid var(--b); border-radius:14px; background:var(--card);
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.card .left { display:flex; align-items:center; gap:10px; }
+.card .right { display:flex; align-items:center; gap:8px; }
+
+.text { font-weight:600; }
+.text.done { color:var(--mut); text-decoration: line-through; }
+
+.prio { font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--b); }
+.prio-0 { background:#e8f5e9; color:#2e7d32; } /* 낮음 */
+.prio-1 { background:#fff8e1; color:#ef6c00; } /* 보통 */
+.prio-2 { background:#ffebee; color:#c62828; } /* 높음 */
+
+.io { display:flex; align-items:center; gap:10px; margin:18px 0 40px; }
+.fileLabel { border:1px solid var(--b); background:#fff; border-radius:10px; padding:8px 12px; cursor:pointer; }
+
+/* 🌿 Blooming Soul Edition Theme */
+
+body {
+  background-color: #f9faf9;
+  font-family: "맑은 고딕", "Segoe UI", sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+/* ✅ Toolbar 영역 */
+div {
+  transition: all 0.2s ease;
+}
+
+input,
+select,
+button {
+  font-size: 15px;
+  border: 1px solid #d7e8dc;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+input:focus,
+select:focus,
+button:hover {
+  outline: none;
+  border-color: #8ed1a5;
+  box-shadow: 0 0 4px rgba(140, 210, 160, 0.5);
+}
+
+button {
+  background-color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #eaf7ef;
+}
+
+/* ✅ 리스트 항목 */
+.todo-item {
+  background-color: white;
+  border: 1px solid #e2f0e6;
+  border-radius: 10px;
+  margin: 6px 0;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: 0.2s;
+}
+
+.todo-item:hover {
+  background-color: #f2faf5;
+}
+
+.todo-item.done {
+  opacity: 0.7;
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* ✅ 우선순위 강조 */
+.todo-item.high {
+  border-left: 6px solid #91d3aa;
+  padding-left: 8px;
+}

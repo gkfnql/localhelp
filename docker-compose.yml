@@ -1,25 +1,33 @@
 services:
-  api:
-    build:
-      context: ./localhelp-server
-    container_name: localhelp_api
+  server:
+    build: ./localhelp-server
+    container_name: localhelp-server
     ports:
       - "3000:3000"
     volumes:
-      - ./localhelp-server/data:/app/data
-    networks: [localhelp-net]
+      - ./localhelp-server/data.db:/app/data.db
+      - ./localhelp-server/backups:/app/backups
+    restart: unless-stopped
+
+  web:
+    build: ./localhelp-web
+    container_name: localhelp-web
+    depends_on:
+      - server
+    ports:
+      - "3001:80"
     restart: unless-stopped
 
   client:
     build:
       context: ./localhelp-client
-    container_name: localhelp_client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: /api
+    container_name: localhelp-client
+    depends_on:
+      - server
     ports:
-      - "5173:80"
-    depends_on: [api]
-    networks: [localhelp-net]
+      - "3002:80"
     restart: unless-stopped
 
-networks:
-  localhelp-net:
-    driver: bridge
